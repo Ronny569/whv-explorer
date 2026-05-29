@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>WHV Explorer · 出国路径</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root,.light{--bg:#06080d;--bg2:#0c1018;--bg3:#111620;--bg4:#161c28;--border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);--text:#e8ecf2;--text2:#8896aa;--text3:#556278;--cyan:#00e5ff;--cyan-dim:rgba(0,229,255,0.12);--cyan-glow:rgba(0,229,255,0.25);--blue:#4dabf7;--blue-dim:rgba(77,171,247,0.12);--green:#40c057;--green-dim:rgba(64,192,87,0.12);--amber:#f59f00;--amber-dim:rgba(245,159,0,0.12);--red:#ff6b6b;--red-dim:rgba(255,107,107,0.12);--radius:8px;--radius-lg:14px;--font-mono:'JetBrains Mono',monospace}
+.light{--bg:#f5f7fa;--bg2:#fff;--bg3:#eef1f5;--bg4:#e1e5eb;--border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.12);--text:#1a1d23;--text2:#4a5568;--text3:#718096;--cyan:#0594a6;--cyan-dim:rgba(5,148,166,0.1);--cyan-glow:rgba(5,148,166,0.15);--blue:#2b6cb0;--blue-dim:rgba(43,108,176,0.1);--green:#2f855a;--green-dim:rgba(47,133,90,0.1);--amber:#c05600;--amber-dim:rgba(192,86,0,0.1);--red:#c53030;--red-dim:rgba(197,48,48,0.1)}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:'Noto Sans SC','Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+canvas#particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.45}
+.light canvas#particles{opacity:0.25}
+main,.header,.footer{position:relative;z-index:1}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px);background-size:60px 60px}
+.light body::before{background-image:linear-gradient(rgba(0,0,0,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.03) 1px,transparent 1px)}
+.header{position:sticky;top:0;z-index:100;height:56px;background:rgba(6,8,13,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.light .header{background:rgba(245,247,250,0.85)}
+.header-inner{max-width:1280px;height:100%;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;color:var(--text)}
+.logo-mark{width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--bg);box-shadow:0 0 16px var(--cyan-glow)}
+.header-actions{display:flex;align-items:center;gap:8px}
+.btn-icon,.btn-back{display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border:none;background:none;font-family:inherit;padding:4px 8px;transition:all .2s;border-radius:6px}
+.btn-icon{width:34px;height:34px;border:1px solid var(--border);background:var(--bg3);font-size:15px;padding:0}
+.btn-icon:hover,.btn-back:hover{color:var(--cyan);background:var(--cyan-dim)}
+.btn-back{display:none}
+.main{max-width:1280px;margin:0 auto;padding:32px 24px 80px}
+.hero{padding:72px 0 32px;text-align:center;max-width:700px;margin:0 auto}
+.hero-eyebrow{font-family:var(--font-mono);font-size:10.5px;font-weight:500;letter-spacing:.15em;color:var(--cyan);margin-bottom:16px;display:inline-block;padding:4px 12px;border-radius:4px;border:1px solid var(--cyan-dim);background:var(--cyan-dim)}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,5vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.08;background:linear-gradient(135deg,var(--text) 0%,var(--cyan) 50%,var(--blue) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{margin-top:12px;font-size:15px;color:var(--text2);line-height:1.7;max-width:500px;margin-left:auto;margin-right:auto}
+.stats-row{display:flex;justify-content:center;gap:8px;margin-top:28px;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:8px;padding:12px 20px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg)}
+.stat-num{font-family:var(--font-mono);font-size:26px;font-weight:700;color:var(--cyan);text-shadow:0 0 20px var(--cyan-glow)}
+.stat-label{font-size:12px;color:var(--text3)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 20px;align-items:center}
+.search-box{flex:1;min-width:220px;position:relative}
+.search-input{width:100%;padding:11px 16px 11px 40px;border:1px solid var(--border2);border-radius:var(--radius-lg);background:var(--bg3);font-size:13.5px;color:var(--text);font-family:inherit;outline:none;transition:all .25s}
+.search-input::placeholder{color:var(--text3)}
+.search-input:focus{border-color:var(--cyan);box-shadow:0 0 20px var(--cyan-dim)}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--text3);pointer-events:none}
+.sort-select{padding:10px 14px;border:1px solid var(--border2);border-radius:var(--radius-lg);background:var(--bg3);font-size:12.5px;color:var(--text);font-family:inherit;outline:none;cursor:pointer;margin-left:auto}
+.sort-select option{background:var(--bg3);color:var(--text)}
+.filter-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{padding:5px 14px;border-radius:20px;border:1px solid var(--border2);background:var(--bg3);font-size:11.5px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap;line-height:1.7}
+.chip:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim)}
+.chip.active{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;border-color:transparent;font-weight:600;box-shadow:0 0 16px var(--cyan-glow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .4s;background:radial-gradient(ellipse at 50% 0%,var(--cyan-dim) 0%,transparent 70%);pointer-events:none}
+.card:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 8px 32px rgba(0,0,0,0.4),0 0 40px rgba(0,229,255,0.08)}
+.card:hover::before{opacity:1}
+.card:hover .card-arrow{opacity:1;transform:translateX(0)}
+.card--accent{background:linear-gradient(135deg,var(--bg3),var(--bg2));border-color:var(--border2)}
+.card-head{display:flex;align-items:flex-start;gap:10px}
+.card-flag{font-size:40px;line-height:1;flex-shrink:0;position:relative;z-index:1}
+.card-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.card-sub{font-size:12.5px;color:var(--text3);margin-top:3px;position:relative;z-index:1}
+.card-arrow{opacity:0;transform:translateX(-6px);transition:all .3s;color:var(--cyan);font-size:14px;flex-shrink:0;margin-left:auto;position:relative;z-index:1}
+.badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px;white-space:nowrap;letter-spacing:.02em;position:relative;z-index:1}
+.badge-easy{background:var(--green-dim);color:var(--green);border:1px solid rgba(64,192,87,0.2)}
+.badge-mid{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(245,159,0,0.2)}
+.badge-hard{background:var(--red-dim);color:var(--red);border:1px solid rgba(255,107,107,0.2)}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;position:relative;z-index:1}
+.tag{font-size:10.5px;padding:3px 8px;border-radius:4px;background:var(--bg3);color:var(--text2);font-weight:500;border:1px solid var(--border)}
+.card-desc{font-size:13px;color:var(--text3);line-height:1.55;position:relative;z-index:1}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;font-size:11px;color:var(--text3);font-family:var(--font-mono);position:relative;z-index:1}
+.card-deadline{color:var(--red);font-weight:600}
+.empty{grid-column:1/-1;text-align:center;padding:100px 24px;color:var(--text3)}
+.empty-icon{font-size:48px;margin-bottom:12px;opacity:0.5}
+.footer{text-align:center;padding:0 24px 48px;font-size:11.5px;color:var(--text3);font-family:var(--font-mono)}
+/* detail */
+.detail{display:none}
+.detail.active{display:block}
+.list-view{display:block}
+.list-view.hidden{display:none}
+.detail-hero{display:flex;align-items:center;gap:16px;padding:8px 0 24px;border-bottom:1px solid var(--border);margin-bottom:28px;position:relative;overflow:hidden}
+.detail-flag{font-size:52px;line-height:1;flex-shrink:0;position:relative;z-index:1}
+.detail-title{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.02em;position:relative;z-index:1}
+.detail-sub{font-size:14px;color:var(--text2);margin-top:5px;position:relative;z-index:1}
+.tabs{display:flex;gap:2px;margin-bottom:24px;border-bottom:1px solid var(--border)}
+.tab{padding:10px 22px;font-size:13.5px;font-weight:500;color:var(--text3);cursor:pointer;border:none;background:none;font-family:inherit;transition:all .2s;border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:6px 6px 0 0}
+.tab:hover{color:var(--text);background:var(--bg3)}
+.tab.active{color:var(--cyan);border-bottom-color:var(--cyan);font-weight:600;background:var(--cyan-dim)}
+.detail-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 28px;margin-bottom:16px}
+.detail-card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:16px;color:var(--text)}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.info-item{padding:14px 16px;background:var(--bg);border-radius:var(--radius);border:1px solid var(--border)}
+.info-label{font-size:10.5px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px;font-family:var(--font-mono)}
+.info-value{font-size:15px;font-weight:600;color:var(--text)}
+.btn-official{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;border-radius:var(--radius);font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .2s;margin-top:16px;box-shadow:0 0 20px var(--cyan-dim)}
+.btn-official:hover{transform:translateY(-1px);box-shadow:0 4px 24px rgba(0,229,255,0.3)}
+.checklist{list-style:none;display:flex;flex-direction:column;gap:7px}
+.checklist li{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--bg);border-radius:var(--radius);font-size:13.5px;line-height:1.55;border:1px solid var(--border)}
+.check-icon{width:22px;height:22px;border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-top:1.5px}
+.check-icon.c{background:var(--cyan-dim);color:var(--cyan)}
+.check-icon.b{background:var(--blue-dim);color:var(--blue)}
+.check-icon.a{background:var(--amber-dim);color:var(--amber)}
+.steps{list-style:none;display:flex;flex-direction:column}
+.steps li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--border)}
+.steps li:last-child{border-bottom:none}
+.step-num{width:32px;height:32px;border-radius:50%;flex-shrink:0;background:var(--cyan-dim);color:var(--cyan);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border:1px solid var(--cyan)}
+.step-body{font-size:13.5px;line-height:1.6;color:var(--text2)}
+.step-body strong{display:block;margin-bottom:4px;color:var(--text);font-weight:600;font-size:15px}
+.tips-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.tips-list li{padding:13px 16px;border-left:3px solid var(--cyan);background:var(--bg);border-radius:0 var(--radius) var(--radius) 0;font-size:13.5px;line-height:1.6;color:var(--text2);border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.tips-list li.warn{border-left-color:var(--amber)}
+.card-photo{width:calc(100% + 48px);height:140px;margin:-22px -24px 0 -24px;border-radius:var(--radius-lg) var(--radius-lg) 0 0;object-fit:cover;display:block;position:relative;z-index:1;filter:brightness(0.75) saturate(1.1) contrast(1.05)}
+.card-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,var(--bg2) 100%);pointer-events:none}
+.card:hover .card-photo{filter:brightness(0.9) saturate(1.2) contrast(1.05)}
+.card-photo{background:var(--bg3);text-indent:-9999px;overflow:hidden}.card-photo[src]{text-indent:0}
+.cta-section{padding:64px 24px 48px;text-align:center;max-width:680px;margin:0 auto}
+.cta-card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:40px 32px;position:relative;overflow:hidden}
+.cta-card::before{content:'';position:absolute;inset:0;opacity:0.06;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,var(--cyan) 0%,transparent 70%)}
+.cta-card h2{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px;background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cta-card p{font-size:14px;color:var(--text2);line-height:1.7;max-width:480px;margin:0 auto 24px}
+.cta-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 28px;border-radius:var(--radius-lg);font-size:13.5px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none;transition:all .25s}
+.cta-btn--primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;box-shadow:0 0 24px var(--cyan-dim)}
+.cta-btn--primary:hover{transform:translateY(-2px);box-shadow:0 4px 32px rgba(0,229,255,0.35)}
+.cta-btn--outline{border:1px solid var(--border2);background:var(--bg3);color:var(--text2)}
+.cta-btn--outline:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim)}
+.cta-social{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cta-social-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg3);font-size:11.5px;color:var(--text2);font-family:var(--font-mono);text-decoration:none;transition:all .2s}
+.cta-social-chip:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card{animation:fadeUp .4s ease both}
+.card:nth-child(1){animation-delay:.03s}.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.09s}.card:nth-child(4){animation-delay:.12s}.card:nth-child(5){animation-delay:.15s}.card:nth-child(6){animation-delay:.18s}.card:nth-child(7){animation-delay:.21s}.card:nth-child(8){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important}}
+.card[data-id="au"]::after{content:"🦘";position:absolute;right:12px;bottom:6px;font-size:52px;opacity:0.08;pointer-events:none;z-index:0;transform:rotate(-8deg)}.detail-hero[data-mid="au"]::after{content:"🦘";position:absolute;right:-10px;top:-30px;font-size:120px;opacity:0.06;pointer-events:none;transform:rotate(-5deg)}.card[data-id="nz"]::after{content:"🦕";position:absolute;right:12px;bottom:6px;font-size:52px;opacity:0.08;pointer-events:none;z-index:0;transform:rotate(-8deg)}.detail-hero[data-mid="nz"]::after{content:"🦕";position:absolute;right:-10px;top:-30px;font-size:120px;opacity:0.06;pointer-events:none;transform:rotate(-5deg)}.card[data-id="jp"]::after{content:"🌸";position:absolute;right:12px;bottom:6px;font-size:52px;opacity:0.08;pointer-events:none;z-index:0;transform:rotate(-8deg)}.detail-hero[data-mid="jp"]::after{content:"🌸";position:absolute;right:-10px;top:-30px;font-size:120px;opacity:0.06;pointer-events:none;transform:rotate(-5deg)}.card[data-id="kr"]::after{content:"🌺";position:absolute;right:12px;bottom:6px;font-size:52px;opacity:0.08;pointer-events:none;z-index:0;transform:rotate(-8deg)}.detail-hero[data-mid="kr"]::after{content:"🌺";position:absolute;right:-10px;top:-30px;font-size:120px;opacity:0.06;pointer-events:none;transform:rotate(-5deg)}.card[data-id="de"]::after{content:"🏰";position:absolute;right:12px;bottom:6px;font-size:52px;opacity:0.08;pointer-events:none;z-index:0;transform:rotate(-8deg)}.detail-hero[data-mid="de"]::after{content:"🏰";position:absolute;right:-10px;top:-30px;font-size:120px;opacity:0.06;pointer-events:none;transform:rotate(-5deg)}.card[data-id="ca"]::after{content:"🍁";position:absolute;right:12px;bottom:6px;font-size:52px;opacity:0.08;pointer-events:none;z-index:0;transform:rotate(-8deg)}.detail-hero[data-mid="ca"]::after{content:"🍁";position:absolute;right:-10px;top:-30px;font-size:120px;opacity:0.06;pointer-events:none;transform:rotate(-5deg)}.card[data-id="uk"]::after{content:"👑";position:absolute;right:12px;bottom:6px;font-size:52px;opacity:0.08;pointer-events:none;z-index:0;transform:rotate(-8deg)}.detail-hero[data-mid="uk"]::after{content:"👑";position:absolute;right:-10px;top:-30px;font-size:120px;opacity:0.06;pointer-events:none;transform:rotate(-5deg)}.card[data-id="fr"]::after{content:"🥐";position:absolute;right:12px;bottom:6px;font-size:52px;opacity:0.08;pointer-events:none;z-index:0;transform:rotate(-8deg)}.detail-hero[data-mid="fr"]::after{content:"🥐";position:absolute;right:-10px;top:-30px;font-size:120px;opacity:0.06;pointer-events:none;transform:rotate(-5deg)}.light .card[data-id]::after{opacity:0.12}.light .detail-hero[data-mid]::after{opacity:0.1}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" id="logoLink"><span class="logo-mark">W</span>WHV Explorer</a>
+    <div class="header-actions">
+      <button class="btn-icon" id="themeToggle" title="切换主题">🌓</button>
+      <button class="btn-back" id="btnBack">&larr; 返回列表</button>
+    </div>
+  </div>
+</header>
+<main class="main">
+  <div class="list-view" id="listView">
+    <div class="hero">
+      <div class="hero-eyebrow">GLOBAL WHV DATABASE</div>
+      <h1>看世界，从一张签证开始</h1>
+      <p>工签、旅行、生活 — 一站了解全球8个国家的打工度假签证信息，找到适合你的出国路径</p>
+      <div class="stats-row">
+        <div class="stat"><span class="stat-num" id="statTotal">8</span><span class="stat-label">覆盖国家</span></div>
+        <div class="stat"><span class="stat-num" id="statEasy">3</span><span class="stat-label">低难度</span></div>
+        <div class="stat"><span class="stat-num" id="statMid">3</span><span class="stat-label">中难度</span></div>
+        <div class="stat"><span class="stat-num" id="statHard">2</span><span class="stat-label">高难度</span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="search-box"><span class="search-icon">🔍</span><input class="search-input" id="searchInput" type="text" placeholder="搜索国家、签证类型..."></div>
+      <select class="sort-select" id="sortSelect"><option value="default">默认排序</option><option value="easy">难度低 → 高</option><option value="hard">难度高 → 低</option><option value="name">字母 A → Z</option></select>
+    </div>
+    <div class="filter-chips" id="filterChips">
+      <button class="chip active" data-filter="all">全部国家</button>
+      <button class="chip" data-filter="大洋洲">🌏 大洋洲</button>
+      <button class="chip" data-filter="亚洲">🌏 亚洲</button>
+      <button class="chip" data-filter="欧洲">🌍 欧洲</button>
+      <button class="chip" data-filter="北美">🌎 北美</button>
+      <button class="chip" data-filter="easy">🟢 低难度</button>
+      <button class="chip" data-filter="mid">🟡 中难度</button>
+      <button class="chip" data-filter="hard">🔴 高难度</button>
+    </div>
+    <div class="grid" id="cardGrid"></div>
+  </div>
+  <div class="detail" id="detailView"></div>
+</main>
+
+    <section class="cta-section">
+      <div class="cta-card">
+        <h2>更多 AI 工具 &amp; 出海干货</h2>
+        <p>这个页面由 AI 驱动构建。关注我，获取更多 AI 产品实战、自动化工作流和出海签证一手情报。</p>
+        <div class="cta-links">
+          <a class="cta-btn cta-btn--primary" href="#" id="ctaWx">💬 加微信进群</a>
+          <a class="cta-btn cta-btn--outline" href="#" id="ctaStar">⭐ 知识星球</a>
+          <a class="cta-btn cta-btn--outline" href="#" id="ctaMail">✉️ Newsletter</a>
+        </div>
+        <div class="cta-social">
+          <a class="cta-social-chip" href="https://twitter.com" target="_blank" rel="noopener">𝕏 Twitter</a>
+          <a class="cta-social-chip" href="https://github.com" target="_blank" rel="noopener">🐙 GitHub</a>
+          <a class="cta-social-chip" href="https://xiaohongshu.com" target="_blank" rel="noopener">📕 小红书</a>
+          <a class="cta-social-chip" href="https://youtube.com" target="_blank" rel="noopener">▶️ YouTube</a>
+        </div>
+      </div>
+    </section>
+<footer class="footer">WHV Explorer · 数据更新至 2026年5月 · 信息仅供参考</footer>
+
+<script>
+const countries = [{"id":"au","photo":"https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800&h=400&fit=crop","flag":"🇦🇺","country":"澳大利亚","visa":"打工度假签证 (Subclass 462)","diff":"mid","diffLabel":"中难度","region":"大洋洲","tags":["资金 ¥25K+","抽签制","18-30岁","可续二签"],"desc":"每年约5000名额，需EOI抽签。可在澳工作旅行12个月，特定偏远地区工作可续签第二年。","url":"https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462","updated":"2026-05-29","deadline":null,"info":{"名额":"每年约5,000","年龄":"18-30岁","资金":"约AUD 5,000","时长":"12个月","语言":"雅思4.5+","申请方式":"EOI抽签"},"materials":["有效护照（有效期6个月以上）","资金证明（银行流水或存款证明，约AUD 5,000）","学历证明（至少高中学历，需公证翻译）","英语成绩（雅思总分4.5+，或同等PTE/托福）","无犯罪记录证明（需公证翻译）","健康体检报告（指定医院）","护照照片（白底，6个月内）","FORM 1208 签证申请表","签证申请费支付凭证","个人陈述信（非必需但建议准备）"],"steps":[{"title":"1. 确认资格","desc":"检查年龄、学历、英语成绩是否符合要求。确保护照有效期充足。"},{"title":"2. 准备材料","desc":"按照材料清单逐项准备，特别留意需要公证翻译的文件（学历、无犯罪记录）。"},{"title":"3. 递交EOI","desc":"在澳洲移民局SkillSelect系统提交意向书（EOI），等待获邀。"},{"title":"4. 递交签证","desc":"收到邀请后60天内，通过ImmiAccount在线递交462签证，上传所有材料。"},{"title":"5. 体检补料","desc":"按通知去指定医院体检。如有补料要求，及时响应。"},{"title":"6. 获批出发","desc":"签证获批后12个月内首次入境。入境后签证生效，可在澳停留12个月。"}],"tips":["EOI是随机抽签，不是先到先得，无需抢名额。","二签需要在指定偏远地区从事指定工作（农业、旅游接待等）满88天。","资金证明不一定要存定期，活期余额也行。","签证费不便宜（约AUD 635），提前准备预算。"]},{"id":"nz","photo":"https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=800&h=400&fit=crop","flag":"🇳🇿","country":"新西兰","visa":"打工度假签证 (WHV)","diff":"mid","diffLabel":"中难度","region":"大洋洲","tags":["资金 ¥20K+","抢名额","18-30岁","每年1000名额"],"desc":"中国大陆每年1000个名额，线上抢名额制。可在新西兰工作旅行12个月。","url":"https://www.immigration.govt.nz/new-zealand-visas/visas/visa/china-working-holiday-visa","updated":"2026-05-15","deadline":null,"info":{"名额":"每年1,000","年龄":"18-30岁","资金":"约NZD 4,200","时长":"12个月","语言":"雅思5.5+","申请方式":"在线抢名额"},"materials":["有效护照","资金证明（NZD 4,200以上，约¥20,000）","学历证明（高中及以上）","雅思成绩单（总分5.5以上，A类或G类均可）","无犯罪记录证明","胸部X光体检报告","往返机票或足够购买机票的资金证明","签证申请表（INZ 1027）"],"steps":[{"title":"1. 提前准备","desc":"提前考雅思（总分5.5），准备资金证明。关注移民局官网名额开放日期。"},{"title":"2. 抢名额","desc":"名额通常在每年6-7月开放，在线填写并支付签证费。多设备多浏览器准备。"},{"title":"3. 递交材料","desc":"抢到名额后，按要求将纸质材料寄送至新西兰移民局指定办事处。"},{"title":"4. 等待审批","desc":"审批周期通常2-4周，期间可能接到电话调查或补料通知。"},{"title":"5. 获批出发","desc":"签证获批后12个月内入境，入境后签证生效。"}],"tips":["抢名额是最大难点——推荐Chrome，提前注册RealMe账号。","雅思一定要提前考，成绩有效期2年。拿到成绩再抢名额完全不赶趟。","新西兰WHV不能带子女，同一雇主工作不超过3个月。","资金证明用银行存款证明即可，无需冻结。"]},{"id":"jp","photo":"https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&h=400&fit=crop","flag":"🇯🇵","country":"日本","visa":"打工度假签证 (WHV)","diff":"easy","diffLabel":"低难度","region":"亚洲","tags":["资金 ¥15K+","申请制","18-30岁","通过率高"],"desc":"对中国开放WHV，提交材料即可，通过率较高。可在日工作旅行一年。","url":"https://www.mofa.go.jp/j_info/visit/w_holiday/index.html","updated":"2026-04-20","deadline":null,"info":{"名额":"每年约3,000+","年龄":"18-30岁","资金":"约JPY 300,000","时长":"12个月","语言":"无硬性要求","申请方式":"提交材料申请"},"materials":["有效护照","签证申请表（指定格式）","证件照（白底，4.5cm x 3.5cm）","履历书（日文或英文，指定格式）","理由书（说明为何想去日本WHV，建议日文）","计划书（在日期间的活动计划）","最终学历证明（毕业证复印件）","存款证明（约JPY 300,000+）","户口本复印件"],"steps":[{"title":"1. 准备材料","desc":"按清单准备所有文件。理由书和计划书要认真写，是审核重点。"},{"title":"2. 预约递交","desc":"通过日本驻华大使馆/领事馆指定代理机构预约，按规定时间递交。"},{"title":"3. 等待审核","desc":"通常1-3个月。期间可能被要求补充材料或面试。"},{"title":"4. 领取签证","desc":"审核通过后凭回执和费用去代理机构领取护照。"},{"title":"5. 出发","desc":"签证有效期内入境日本。"}],"tips":["日本WHV通过率较高，理由书不要写'想去赚钱'，要突出文化交流、旅行体验。","不要求日语成绩，但有日语基础（N3以上）在理由书里提一下是加分项。","日本代理递交，不同领区受理机构不同，提前确认所属领区。","一般3个月内会出结果。"]},{"id":"kr","photo":"https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?w=800&h=400&fit=crop","flag":"🇰🇷","country":"韩国","visa":"打工度假签证 (H-1)","diff":"easy","diffLabel":"低难度","region":"亚洲","tags":["资金 ¥15K+","申请制","18-30岁","先到先得/抽签"],"desc":"中韩WHV协议已生效，每年有一定名额。可在韩国工作旅行12个月。","url":"https://www.hikorea.go.kr","updated":"2026-05-10","deadline":"2026-07-01","info":{"名额":"每年约1,000","年龄":"18-30岁","资金":"约KRW 3,000,000","时长":"12个月","语言":"无硬性要求","申请方式":"先到先得/抽签"},"materials":["有效护照","签证申请表","证件照（白底，3.5cm x 4.5cm）","存款证明（约KRW 3,000,000）","最终学历证明","在职证明或在学证明","户口本复印件","健康体检表（指定医院）","无犯罪记录证明"],"steps":[{"title":"1. 确认名额","desc":"关注韩国驻华大使馆官网公告，确认名额开放时间和申请方式。"},{"title":"2. 准备材料","desc":"按清单准备，中文材料需要韩文或英文翻译。"},{"title":"3. 预约递交","desc":"通过韩国驻华大使馆/领事馆预约。名额有限，抢到预约是关键。"},{"title":"4. 面试","desc":"部分申请人会被要求面试，准备简单的赴韩动机说明。"},{"title":"5. 签证发放","desc":"批准后领取护照和签证。"}],"tips":["韩国WHV名额抢得很快，建议提前联系领馆确认开放时间和申请方式。","不要求韩语，但会说韩语在面试和找工作时帮助很大。","韩国WHV可以学韩语，也允许短期课程学习。","同一雇主工作不超过6个月。"]},{"id":"de","photo":"https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&h=400&fit=crop","flag":"🇩🇪","country":"德国","visa":"打工度假签证 (WHV)","diff":"mid","diffLabel":"中难度","region":"欧洲","tags":["资金 ¥30K+","申请制","18-30岁","建议德语A1+"],"desc":"中国公民可申请德国WHV，建议有基础德语能力。可在德工作旅行一年，畅游申根区。","url":"https://china.diplo.de/cn-zh","updated":"2026-05-01","deadline":null,"info":{"名额":"无明确限制","年龄":"18-30岁","资金":"约EUR 3,500","时长":"12个月","语言":"建议德语A1+","申请方式":"预约面签"},"materials":["有效护照","签证申请表（VIDEX系统填写打印）","证件照（符合申根签证要求）","资金证明（约EUR 3,500存款证明）","境外旅行医疗保险（保额EUR 30,000+）","动机信（德语或英语）","最终学历证明","德语水平证明（至少A1，建议更高）","在德住宿预订单（如已有）","往返机票预订单"],"steps":[{"title":"1. 预约使馆","desc":"通过德国驻华大使馆/领事馆官网在线预约WHV面签时间。"},{"title":"2. 准备材料","desc":"VIDEX表格在线填写，打印签字。中文材料需要德文翻译。"},{"title":"3. 面签","desc":"按预约时间去使馆面签，递交材料并回答签证官的问题。"},{"title":"4. 等待审批","desc":"审批周期通常4-8周，期间保持电话畅通。"},{"title":"5. 领取签证","desc":"签证获批后去使馆领取或选择邮寄。"}],"tips":["德语至少A1——虽然不是硬性要求，但没有德语基础面签容易被拒。","动机信很重要，写清楚为什么去德国、有什么计划。","资金证明建议用德意志银行开户证明（自保金账户）。","持有德国WHV可在申根区26国自由旅行。"]},{"id":"ca","photo":"https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=800&h=400&fit=crop","flag":"🇨🇦","country":"加拿大","visa":"国际体验加拿大 (IEC)","diff":"hard","diffLabel":"高难度","region":"北美","tags":["资金 ¥20K+","抽签制","18-35岁","竞争激烈"],"desc":"中国公民可通过IEC计划申请加拿大WHV，名额有限竞争激烈。可在加工作旅行12-24个月。","url":"https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec.html","updated":"2026-05-25","deadline":null,"info":{"名额":"视年度配额","年龄":"18-35岁","资金":"约CAD 2,500","时长":"12-24个月","语言":"无硬性要求","申请方式":"EOI抽签"},"materials":["有效护照","资金证明（约CAD 2,500，银行流水或存款证明）","简历（英文）","无犯罪记录证明","体检报告（指定医生）","护照照片","IEC申请费支付凭证","保险证明（入境后也需购买）"],"steps":[{"title":"1. 确认资格","desc":"检查国籍、年龄是否符合。加拿大IEC对中国申请人有名额上限。"},{"title":"2. 注册账户","desc":"在IRCC官网注册账户，进入IEC候选池提交申请。"},{"title":"3. 获得邀请","desc":"等待ITA（Invitation to Apply），收到后60天内提交完整材料。"},{"title":"4. 递交材料","desc":"上传所有证明材料，支付相关费用。"},{"title":"5. 等待审批","desc":"审批周期可能2-3个月，获批后发POE信。"}],"tips":["加拿大IEC对中国开放时间不定，需要持续关注IRCC官网公告。","有了ITA不代表拿到签证，提交的材料需要完全符合要求。","申请费用较高（CAD 357+），另外还需要体检和保险费用。"]},{"id":"uk","photo":"https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&h=400&fit=crop","flag":"🇬🇧","country":"英国","visa":"青年流动计划 (YMS)","diff":"hard","diffLabel":"高难度","region":"欧洲","tags":["资金 ¥25K+","抽签制","18-30岁","名额极少"],"desc":"英国YMS对中国每年抽签名额极少。获批后可在英工作生活2年。","url":"https://www.gov.uk/youth-mobility","updated":"2026-05-20","deadline":"2026-06-15","info":{"名额":"每年极少（抽签）","年龄":"18-30岁","资金":"约GBP 2,530","时长":"24个月","语言":"无硬性要求","申请方式":"抽签"},"materials":["有效护照","资金证明（GBP 2,530，存满28天以上）","无犯罪记录证明（中英文）","TB肺结核检测报告（指定机构）","护照照片","英国YMS申请费支付凭证","移民健康附加费（IHS）支付凭证"],"steps":[{"title":"1. 进入抽签","desc":"每年年初英国政府开放YMS抽签，在线注册参与。"},{"title":"2. 中签后申请","desc":"收到邀请后，在线提交签证申请，预约签证中心。"},{"title":"3. 递交材料","desc":"去签证中心录入生物信息，递交材料。"},{"title":"4. 等待结果","desc":"审批周期3-8周，获批后领取BRP卡。"}],"tips":["YMS名额极少，抽不中很正常。建议同时准备其他国家WHV作备选。","资金需要存满至少28天，不能临时转入。","IHS费用强制的，GBP 1,035/年，2年签证就是GBP 2,070。","签证费+IHS总共约GBP 3,574，折合人民币3万左右。"]},{"id":"fr","photo":"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&h=400&fit=crop","flag":"🇫🇷","country":"法国","visa":"打工度假签证 (WHV)","diff":"easy","diffLabel":"低难度","region":"欧洲","tags":["资金 ¥20K+","申请制","18-30岁","法语加分"],"desc":"中法已签署WHV协议，法国对中国公民开放打工度假签证，通过率较高。","url":"https://cn.ambafrance.org","updated":"2026-04-15","deadline":null,"info":{"名额":"每年数百","年龄":"18-30岁（含30）","资金":"约EUR 2,500","时长":"12个月","语言":"建议法语","申请方式":"预约递交"},"materials":["有效护照","长期签证申请表（FR）","证件照（符合申根标准）","资金证明（约EUR 2,500，银行流水或存款）","境外医疗保险（保额EUR 30,000+）","无犯罪记录证明（中法文公证）","动机信（法语优先）","最终学历证明","往返机票预订单（可选）"],"steps":[{"title":"1. 预约领事馆","desc":"通过法国驻华大使馆/领事馆预约WHV递交时间。"},{"title":"2. 准备材料","desc":"准备好全部材料，中文材料需要法文翻译公证。"},{"title":"3. 递交面谈","desc":"按预约时间递交材料，回答一些基本问题。"},{"title":"4. 等待审批","desc":"审批周期约1-2个月，通过后通知领取。"}],"tips":["法国WHV目前申请人数不多，通过率较高，是欧洲WHV里相对容易的。","会法语在面试和申请时有明显优势，建议至少达到A2水平。","持法国WHV可在申根区自由旅行，但实际上适合以法国为base。"]}];
+const mascotMap = {"au":"🦘","nz":"🥝","jp":"🌸","kr":"🌺","de":"🏰","ca":"🍁","uk":"👑","fr":"🥐"};
+
+// Particles
+(function(){
+var c=document.createElement('canvas');c.id='particles';document.body.prepend(c);
+var ctx=c.getContext('2d'),w,h,ps=[];
+function rs(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}
+rs();window.addEventListener('resize',rs);
+for(var i=0;i<80;i++)ps.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.2+0.3,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3});
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  for(var i=0;i<ps.length;i++){var p=ps[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(0,229,255,'+p.r/4+')';ctx.fill()}
+  for(var i=0;i<ps.length;i++){for(var j=i+1;j<ps.length;j++){var dx=ps[i].x-ps[j].x,dy=ps[i].y-ps[j].y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<120){ctx.beginPath();ctx.moveTo(ps[i].x,ps[i].y);ctx.lineTo(ps[j].x,ps[j].y);ctx.strokeStyle='rgba(0,229,255,'+(0.06*(1-dist/120))+')';ctx.lineWidth=0.5;ctx.stroke()}}}
+  requestAnimationFrame(draw);
+}
+draw();
+})();
+
+// Theme toggle
+(function(){
+  var btn=document.getElementById('themeToggle'),el=document.documentElement;
+  var saved=localStorage.getItem('whv-theme')||'dark';
+  if(saved==='light')el.classList.add('light');
+  btn.addEventListener('click',function(){el.classList.toggle('light');localStorage.setItem('whv-theme',el.classList.contains('light')?'light':'dark');});
+})();
+
+// App state
+var activeFilter='all',activeSort='default',searchTerm='';
+
+function badgeClass(d){return 'badge badge-'+d;}
+function renderCards(filtered){
+  var g=document.getElementById('cardGrid');
+  if(!filtered||!filtered.length){g.innerHTML='<div class="empty"><div class="empty-icon">🔍</div><p>没有匹配的国家</p></div>';updateStats(filtered||[]);return;}
+  g.innerHTML=filtered.map(function(c,i){
+    var accent=i%3===0?' card--accent':'';
+    var photo=c.photo||'';
+    var photoHtml=photo?'<img class="card-photo" src="'+photo+'" alt="'+c.country+'" loading="lazy">':'';
+    return '<div class="card'+accent+'" data-id="'+c.id+'">'+
+      photoHtml+
+      '<div class="card-head">'+
+        '<span class="card-flag">'+c.flag+'</span>'+
+        '<div style="flex:1">'+
+          '<div class="card-title">'+c.country+'<span class="'+badgeClass(c.diff)+'">'+c.diffLabel+'</span><span class="card-arrow">→</span></div>'+
+          '<div class="card-sub">'+c.visa+'</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="card-tags">'+c.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('')+'</div>'+
+      '<div class="card-desc">'+c.desc+'</div>'+
+      '<div class="card-bottom"><span>更新 '+c.updated+'</span>'+(c.deadline?'<span class="card-deadline">⚠ 截止 '+c.deadline+'</span>':'')+'</div>'+
+    '</div>';
+  }).join('');
+  updateStats(filtered);
+  g.querySelectorAll('.card').forEach(function(card){card.addEventListener('click',function(){showDetail(this.dataset.id);});});
+}
+function updateStats(arr){
+  document.getElementById('statTotal').textContent=arr.length;
+  document.getElementById('statEasy').textContent=arr.filter(function(c){return c.diff==='easy';}).length;
+  document.getElementById('statMid').textContent=arr.filter(function(c){return c.diff==='mid';}).length;
+  document.getElementById('statHard').textContent=arr.filter(function(c){return c.diff==='hard';}).length;
+}
+function applyFilters(){
+  var all=countries;
+  if(searchTerm){var s=searchTerm.toLowerCase();all=all.filter(function(c){return c.country.includes(s)||c.visa.includes(s)||c.region.includes(s)||c.desc.includes(s);});}
+  if(activeFilter!=='all'){var f=activeFilter;if(f==='easy'||f==='mid'||f==='hard')all=all.filter(function(c){return c.diff===f;});else all=all.filter(function(c){return c.region===f;});}
+  if(activeSort==='easy')all.sort(function(a,b){var o={easy:0,mid:1,hard:2};return o[a.diff]-o[b.diff];});
+  else if(activeSort==='hard')all.sort(function(a,b){var o={easy:0,mid:1,hard:2};return o[b.diff]-o[a.diff];});
+  else if(activeSort==='name')all.sort(function(a,b){return a.country.localeCompare(b.country,'zh');});
+  renderCards(all);
+}
+document.getElementById('searchInput').addEventListener('input',function(){searchTerm=this.value;applyFilters();});
+document.getElementById('sortSelect').addEventListener('change',function(){activeSort=this.value;applyFilters();});
+document.getElementById('filterChips').addEventListener('click',function(e){
+  if(!e.target.classList.contains('chip'))return;
+  document.querySelectorAll('#filterChips .chip').forEach(function(c){c.classList.remove('active');});
+  e.target.classList.add('active');
+  activeFilter=e.target.dataset.filter;applyFilters();
+});
+document.getElementById('logoLink').addEventListener('click',function(e){e.preventDefault();showList();});
+document.getElementById('btnBack').addEventListener('click',showList);
+function showList(){
+  document.getElementById('listView').classList.remove('hidden');
+  document.getElementById('detailView').classList.remove('active');
+  document.getElementById('btnBack').style.display='none';
+  document.querySelector('.hero').style.display='';
+  document.querySelector('.controls').style.display='';
+  document.getElementById('filterChips').style.display='';
+  document.querySelector('.footer').style.display='';document.querySelector('.cta-section').style.display='';
+  applyFilters();
+}
+var icons=['c','b','a'];
+function showDetail(id){
+  var c=countries.find(function(x){return x.id===id;});if(!c)return;
+  document.getElementById('listView').classList.add('hidden');
+  document.getElementById('detailView').classList.add('active');
+  document.getElementById('btnBack').style.display='flex';
+  document.querySelector('.hero').style.display='none';
+  document.querySelector('.controls').style.display='none';
+  document.getElementById('filterChips').style.display='none';
+  document.querySelector('.footer').style.display='none';document.querySelector('.cta-section').style.display='none';
+  var iK=Object.keys(c.info);
+  var ig='<div class="info-grid">'+iK.map(function(k){return '<div class="info-item"><div class="info-label">'+k+'</div><div class="info-value">'+c.info[k]+'</div></div>';}).join('')+'</div>';
+  var mh='<ul class="checklist">'+c.materials.map(function(m,i){return '<li><span class="check-icon '+icons[i%3]+'">✓</span>'+m+'</li>';}).join('')+'</ul>';
+  var sh='<ol class="steps">'+c.steps.map(function(s){return '<li><span class="step-num">'+(s.title.charAt(0)+s.title.charAt(2))+'</span><div class="step-body"><strong>'+s.title+'</strong>'+s.desc+'</div></li>';}).join('')+'</ol>';
+  var th='<ul class="tips-list">'+c.tips.map(function(t,i){return '<li class="'+(i%2?'warn':'')+'">'+t+'</li>';}).join('')+'</ul>';
+  document.getElementById('detailView').innerHTML=
+    '<div class="detail-hero" data-mid="'+c.id+'"'+(c.photo?' style="background:linear-gradient(135deg,var(--bg3) 30%,transparent 70%),url('+c.photo+') center/cover no-repeat;border-radius:var(--radius-lg)"':'')+'>'+
+      '<span class="detail-flag">'+c.flag+'</span>'+
+      '<div><div class="detail-title">'+c.country+' <span class="'+badgeClass(c.diff)+'">'+c.diffLabel+'</span></div>'+
+      '<div class="detail-sub">'+c.visa+'</div></div>'+
+    '</div>'+
+    '<div class="tabs">'+
+      '<button class="tab active" data-tab="overview">概览</button>'+
+      '<button class="tab" data-tab="materials">材料清单</button>'+
+      '<button class="tab" data-tab="steps">申请流程</button>'+
+      '<button class="tab" data-tab="tips">注意事项</button>'+
+    '</div>'+
+    '<div class="tab-content" id="tabOverview"><div class="detail-card"><h3>基本信息</h3>'+ig+'<a href="'+c.url+'" target="_blank" class="btn-official">🔗 访问官方网站</a></div></div>'+
+    '<div class="tab-content" id="tabMaterials" style="display:none"><div class="detail-card"><h3>📋 材料清单（共'+c.materials.length+'项）</h3>'+mh+'</div></div>'+
+    '<div class="tab-content" id="tabSteps" style="display:none"><div class="detail-card"><h3>📝 申请流程</h3>'+sh+'</div></div>'+
+    '<div class="tab-content" id="tabTips" style="display:none"><div class="detail-card"><h3>💡 注意事项</h3>'+th+'</div></div>';
+  document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+    document.querySelectorAll('.tab-content').forEach(function(x){x.style.display='none';});
+    this.classList.add('active');
+    document.getElementById('tab'+this.dataset.tab.charAt(0).toUpperCase()+this.dataset.tab.slice(1)).style.display='block';
+  });});
+  window.scrollTo(0,0);
+}
+renderCards(countries);
+</script>
+</body>
+</html>
